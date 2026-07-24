@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Shree Ram IT & Management College</title>
+    <meta name="description" content="Contact Shree Ram IT & Management College support staff. Support helpline, email directory, administrative office address, and Google maps.">
+    <!-- FontAwesome CSS CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Page Title Banner -->
+    <section style="background-image: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 4rem 0; color: var(--white); text-align: center;">
+        <div class="container">
+            <h1 style="color: var(--white); font-size: 2.5rem; margin-bottom: 0.5rem;">Contact Our Helpdesk</h1>
+            <p style="color: var(--accent); font-weight: 600; font-size: 1.1rem; font-family: var(--font-heading);">Connect with Admissions and Student Support Teams</p>
+        </div>
+    </section>
+
+    <!-- Contact Info Directory & Form Grid -->
+    <section class="section-padding" style="background-color: var(--light-bg);">
+        <div class="container">
+            <div class="grid-2">
+                <!-- Left: Contact Details Sidebar -->
+                <div class="contact-sidebar">
+                    <span class="badge badge-gold" style="margin-bottom: 1rem;">Direct Directories</span>
+                    <h3 style="color: var(--white); font-size: 1.5rem; margin-bottom: 2rem;">College Info Desk</h3>
+                    
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-detail-text">
+                            <h4>Administrative Office Address</h4>
+                            <p>Shree Ram Education Campus, Block C, Netaji Subhash Place, New Delhi - 110034</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="contact-detail-text">
+                            <h4>Support Lines (Toll-Free)</h4>
+                            <p>Admissions Help: 7073339966<br>Student support : +91 7073339966</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-detail-item">
+                        <div class="contact-detail-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-detail-text">
+                            <h4>Official Email Addresses</h4>
+                            <p>General Queries: info@shriramitgkjaipur@gmail.com<br>Admissions: admissions@shriramitgkjaipur.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right: Detailed Inquiry Form -->
+                <div style="background-color: var(--white); padding: 3rem; border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm);">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--primary);">Academic Inquiry</h3>
+                    
+                    <form id="contact-detailed-form" onsubmit="event.preventDefault(); window.showToast('Your message has been sent successfully. Admissions officer will connect soon.', 'success'); this.reset();">
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="c-name">Full Name <span style="color:var(--danger)">*</span></label>
+                                <input type="text" id="c-name" class="form-control" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="c-phone">Phone Number <span style="color:var(--danger)">*</span></label>
+                                <input type="tel" id="c-phone" class="form-control" placeholder="10-digit mobile" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="c-email">Email Address <span style="color:var(--danger)">*</span></label>
+                            <input type="email" id="c-email" class="form-control" placeholder="john@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="c-subject">Inquiry Subject</label>
+                            <select id="c-subject" class="form-control">
+                                <option value="General">General Query</option>
+                                <option value="Admissions">Admissions 2026</option>
+                                <option value="LMS">LMS & Student Portal Help</option>
+                                <option value="Fees">Tuition Fees & Payments</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="c-msg">Message Content <span style="color:var(--danger)">*</span></label>
+                            <textarea id="c-msg" class="form-control" rows="5" placeholder="Detail your queries here..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;"><i class="fas fa-paper-plane"></i> Send Secure Message</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Embedded Google Map Block -->
+            <div style="margin-top: 3.5rem; border-radius: var(--border-radius-md); overflow: hidden; box-shadow: var(--shadow-sm); height: 400px;">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.9961453245455!2d77.12642531508253!3d28.690890682395568!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d03e2aa8784d1%3A0xd6db2e9641775791!2sDelhi!5e0!3m2!1sen!2sin!4v1658403940822!5m2!1sen!2sin" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

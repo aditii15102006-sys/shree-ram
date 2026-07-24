@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions (FAQ) | Shree Ram IT & Management College</title>
+    <meta name="description" content="Get answers to questions regarding Shree Ram College online courses, distance education setups, LMS portal, examinations, and fee installments.">
+    <!-- FontAwesome CSS CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Page Title Banner -->
+    <section style="background-image: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 4rem 0; color: var(--white); text-align: center;">
+        <div class="container">
+            <h1 style="color: var(--white); font-size: 2.5rem; margin-bottom: 0.5rem;">Help Desk & FAQs</h1>
+            <p style="color: var(--accent); font-weight: 600; font-size: 1.1rem; font-family: var(--font-heading);">Instant Solutions for Admission and Support Queries</p>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Layout -->
+    <section class="section-padding" style="background-color: var(--light-bg);">
+        <div class="container">
+            
+            <!-- FAQ Search Bar -->
+            <div style="max-width: 600px; margin: 0 auto 3rem; position: relative;">
+                <input type="text" id="faq-search" class="form-control" placeholder="Search questions (e.g. syllabus, exams, fees)..." style="padding-left: 3rem; padding-right: 1.5rem; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); border-radius: var(--border-radius-md);">
+                <i class="fas fa-search" style="position: absolute; left: 1.25rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 1.1rem;"></i>
+            </div>
+            
+            <!-- Accordion Items -->
+            <div class="faq-accordion">
+                <!-- FAQ 1: Admissions -->
+                <div class="faq-item" data-q="Are the degrees offered valid for government jobs?">
+                    <div class="faq-question">
+                        <span>Are the degrees offered valid for government jobs?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            Yes. All degrees awarded by Shree Ram College are recognized by the University Grants Commission (UGC) and Distance Education Bureau (DEB). They are fully valid for government job applications, higher studies, and corporate hiring.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2: Distance Learning -->
+                <div class="faq-item" data-q="How do I receive study materials for distance learning?">
+                    <div class="faq-question">
+                        <span>How do I receive study materials for distance learning?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            Physical Study Material (printed books and syllabus guides) is sent via post to your registered residential address within 15 days of enrollment approval. You will also get access to digital e-books.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3: LMS -->
+                <div class="faq-item" data-q="What should I do if I forget my student LMS password?">
+                    <div class="faq-question">
+                        <span>What should I do if I forget my student LMS password?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            You can click on the "Forgot Password" link on the login panel page or contact our dedicated IT support helpline at support@shreeramcollege.edu.in to request a temporary reset link.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4: Payments -->
+                <div class="faq-item" data-q="Can I pay the semester tuition fees in installments?">
+                    <div class="faq-question">
+                        <span>Can I pay the semester tuition fees in installments?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            Yes, Shree Ram College supports installment payment schemes for all professional MBA, MCA, BCA, and BBA programs. Contact our accounts desk at accounts@shreeramcollege.edu.in for EMI options.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5: Exams -->
+                <div class="faq-item" data-q="How are term-end examinations conducted?">
+                    <div class="faq-question">
+                        <span>How are term-end examinations conducted?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            Online courses feature remote-proctored online examinations. Distance learning students can choose to write examinations online or register to take them at designated regional examination centers in June and December.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <!-- FAQ Actions Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const faqItems = document.querySelectorAll(".faq-item");
+            const searchInput = document.getElementById("faq-search");
+            
+            // Accordion toggles
+            faqItems.forEach(item => {
+                const question = item.querySelector(".faq-question");
+                const answer = item.querySelector(".faq-answer");
+                
+                question.addEventListener("click", () => {
+                    const isActive = item.classList.contains("active");
+                    
+                    // Close all others
+                    faqItems.forEach(otherItem => {
+                        otherItem.classList.remove("active");
+                        otherItem.querySelector(".faq-answer").style.maxHeight = "0";
+                    });
+                    
+                    if (!isActive) {
+                        item.classList.add("active");
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                    }
+                });
+            });
+            
+            // Instant Search bar
+            if (searchInput) {
+                searchInput.addEventListener("input", (e) => {
+                    const query = e.target.value.toLowerCase().trim();
+                    
+                    faqItems.forEach(item => {
+                        const questionText = item.getAttribute("data-q").toLowerCase();
+                        if (questionText.includes(query)) {
+                            item.style.display = "block";
+                        } else {
+                            item.style.display = "none";
+                            // Ensure closed if hidden
+                            item.classList.remove("active");
+                            item.querySelector(".faq-answer").style.maxHeight = "0";
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

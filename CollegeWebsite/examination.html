@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examination Portal | Shree Ram IT & Management College</title>
+    <meta name="description" content="Access Shree Ram College term-end exam datesheets, online exam halls, rules, guidelines, and mock exam engines.">
+    <!-- FontAwesome CSS CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Page Title Banner -->
+    <section style="background-image: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 4rem 0; color: var(--white); text-align: center;">
+        <div class="container">
+            <h1 style="color: var(--white); font-size: 2.5rem; margin-bottom: 0.5rem;">Examination Control Center</h1>
+            <p style="color: var(--accent); font-weight: 600; font-size: 1.1rem; font-family: var(--font-heading);">Schedule Sheets, Guidelines, & Simulated Testing</p>
+        </div>
+    </section>
+
+    <!-- Datesheets & Online Exam Launch Grid -->
+    <section class="section-padding" style="background-color: var(--light-bg);">
+        <div class="container">
+            <div class="grid-2">
+                <!-- Exam Instructions -->
+                <div style="background-color: var(--white); padding: 3rem; border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm); border-top: 4px solid var(--primary);">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--primary);"><i class="fas fa-file-invoice"></i> June 2026 Examination Notice</h3>
+                    
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem; font-size: 0.9rem;">
+                        <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.6rem 0;"><strong>June Exam Registration Starts:</strong></td><td style="padding: 0.6rem 0; color: var(--text-muted);">May 01, 2026</td></tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.6rem 0;"><strong>Last Date for Exam Form:</strong></td><td style="padding: 0.6rem 0; color: var(--text-muted);">May 31, 2026</td></tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.6rem 0;"><strong>Term End Exam Period:</strong></td><td style="padding: 0.6rem 0; color: var(--text-muted);">June 15 - June 30, 2026</td></tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.6rem 0;"><strong>Mode of Examination:</strong></td><td style="padding: 0.6rem 0; color: var(--text-muted);">Online MCQ proctored (or local centers)</td></tr>
+                    </table>
+                    
+                    <div style="display:flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-primary btn-sm" onclick="alert('Downloading June 2026 Schedule PDF')"><i class="fas fa-file-pdf"></i> Download Datesheet</button>
+                        <button class="btn btn-outline btn-sm" onclick="alert('Downloading Exam Instructions PDF')"><i class="fas fa-info-circle"></i> Exam Instructions</button>
+                    </div>
+                </div>
+                
+                <!-- Online Exam Simulator -->
+                <div style="background-color: var(--white); padding: 3rem; border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm); border-top: 4px solid var(--accent); display:flex; flex-direction:column; justify-content:center;">
+                    <span class="badge badge-gold" style="width: fit-content; margin-bottom: 1rem;">Testing Engine</span>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--primary);">Mock Examination Hall</h3>
+                    <p class="text-muted" style="font-size: 0.95rem; margin-bottom: 2rem;">
+                        Prepare for your online examinations by taking a simulated mock test. Features a live counting down timer, multiple-choice questions, and instant grading reporting.
+                    </p>
+                    <button type="button" class="btn btn-secondary" id="start-exam-btn" style="width: 100%;"><i class="fas fa-external-link-alt"></i> Start Mock Exam Hall</button>
+                </div>
+            </div>
+            
+            <!-- Exam Portal Window (Hidden by default, displayed via JS) -->
+            <div id="exam-portal-warning" style="display:none;"></div>
+            
+            <div id="exam-portal-hall" style="display:none; margin-top: 3rem; animation: fadeIn 0.5s ease;">
+                <div class="exam-header flex-between">
+                    <div>
+                        <h3 style="color: var(--white); font-size: 1.25rem;">Shree Ram Online Testing Portal</h3>
+                        <span style="font-size: 0.78rem; opacity: 0.8;">Student ID: SR2026101 (Aditi Sen)</span>
+                    </div>
+                    <div style="background-color: rgba(255,255,255,0.1); padding: 0.5rem 1rem; border-radius: var(--border-radius-sm); font-weight: 700;">
+                        <i class="far fa-clock"></i> Time Left: <span id="exam-timer">05:00</span>
+                    </div>
+                </div>
+                
+                <div class="exam-body">
+                    <form id="exam-form">
+                        <!-- Questions injected dynamically by js/exam.js -->
+                        <div id="questions-wrap"></div>
+                        
+                        <div class="text-right">
+                            <button type="submit" class="btn btn-secondary"><i class="fas fa-check-double"></i> Submit Exam Answers</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Scorecard Result panel (Hidden by default, displayed via JS) -->
+            <div id="exam-scorecard" style="display:none; margin-top: 3rem; animation: fadeIn 0.5s ease;">
+                <div class="marksheet" style="border: 2px solid var(--primary); border-radius: var(--border-radius-md); max-width: 600px;">
+                    <div class="text-center" style="margin-bottom: 2rem;">
+                        <i class="fas fa-poll-h" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h2 style="color: var(--primary); font-size: 1.50rem;">Examination Performance Card</h2>
+                        <p class="text-muted" style="font-size: 0.85rem;" id="score-remarks"></p>
+                    </div>
+                    
+                    <table style="width:100%; border-collapse: collapse; font-size:0.95rem; margin-bottom: 2rem;">
+                        <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.6rem 0; font-weight:600;">Correct Answers:</td><td id="score-correct" style="padding: 0.6rem 0; text-align:right;"></td></tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.6rem 0; font-weight:600;">Score Percentage:</td><td id="score-percent" style="padding: 0.6rem 0; text-align:right; font-weight:700;"></td></tr>
+                        <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.6rem 0; font-weight:600;">Qualification Status:</td><td id="score-status" style="padding: 0.6rem 0; text-align:right;"></td></tr>
+                    </table>
+                    
+                    <div class="text-center">
+                        <button type="button" class="btn btn-outline" onclick="location.reload();"><i class="fas fa-redo"></i> Reset Portal</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    <!-- Examination JavaScript -->
+    <script src="js/exam.js"></script>
+</body>
+</html>

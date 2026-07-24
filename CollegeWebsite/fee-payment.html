@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pay Semester Fees Online | Shree Ram IT & Management College</title>
+    <meta name="description" content="Pay your Shree Ram College semester fees online. Secure fee search engine, UPI/Debit card checkout, and downloadable payment receipts.">
+    <!-- FontAwesome CSS CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Page Title Banner -->
+    <section style="background-image: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 4rem 0; color: var(--white); text-align: center;">
+        <div class="container">
+            <h1 style="color: var(--white); font-size: 2.5rem; margin-bottom: 0.5rem;">Online Semester Fee Portal</h1>
+            <p style="color: var(--accent); font-weight: 600; font-size: 1.1rem; font-family: var(--font-heading);">Secure. Fast. Automatic Invoice Generation.</p>
+        </div>
+    </section>
+
+    <!-- Fee Search and Checkout Section -->
+    <section class="section-padding" style="background-color: var(--light-bg);">
+        <div class="container">
+            <div style="max-width: 750px; margin: 0 auto;">
+                
+                <!-- Roll Number Search Bar -->
+                <div style="background-color: var(--white); padding: 2.5rem; border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm); border-top: 4px solid var(--accent); text-align: center; margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary);"><i class="fas fa-search-dollar"></i> Student Invoice Finder</h3>
+                    <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1.5rem;">Enter your college registration number to pull open pending invoices.</p>
+                    
+                    <form id="fee-search-form" style="display: flex; gap: 1rem; max-width: 500px; margin: 0 auto; flex-wrap: wrap;">
+                        <input type="text" id="student-roll" class="form-control" placeholder="e.g. SR2026101" required style="flex: 1; border: 1px solid var(--border-color);">
+                        <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;"><i class="fas fa-search"></i> Search Bill</button>
+                    </form>
+                    
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem; font-style: italic;">
+                        Demo Roll Numbers: <strong>SR2026101</strong> (Aditi), <strong>SR2026102</strong> (Vihaan), or <strong>SR2026103</strong> (Riya)
+                    </p>
+                </div>
+
+                <!-- Invoice Details Panel (Hidden by default, displayed via JS) -->
+                <div id="bill-details-container" style="display: none; animation: fadeIn 0.5s ease;">
+                    <div class="bill-card">
+                        <div class="bill-header flex-between">
+                            <div>
+                                <h3 style="color: var(--primary); font-size: 1.35rem;">Fee Bill & Summary</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Enrollment: <strong id="inv-roll"></strong></p>
+                            </div>
+                            <span class="badge badge-gold" style="padding: 0.5rem 1rem;">PENDING</span>
+                        </div>
+                        
+                        <!-- Student details -->
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem; font-size: 0.9rem;">
+                            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.5rem; font-weight: 600;">Student Name:</td><td id="inv-name" style="padding: 0.5rem; color: var(--text-muted);"></td></tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.5rem; font-weight: 600;">Program Choice:</td><td id="inv-program" style="padding: 0.5rem; color: var(--text-muted);"></td></tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.5rem; font-weight: 600;">Academic Semester:</td><td id="inv-semester" style="padding: 0.5rem; color: var(--text-muted);"></td></tr>
+                        </table>
+                        
+                        <!-- Line item calculations -->
+                        <h4 style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem; color: var(--primary);">Particulars Breakdown</h4>
+                        <div class="bill-row"><span>Semester Tuition Fee:</span><span id="inv-base-fee"></span></div>
+                        <div class="bill-row"><span>Library Resources Fee:</span><span id="inv-library-fee"></span></div>
+                        <div class="bill-row"><span>Term Examination Fee:</span><span id="inv-exam-fee"></span></div>
+                        
+                        <div class="bill-total flex-between">
+                            <span>Grand Total Pending:</span>
+                            <span id="inv-total"></span>
+                        </div>
+                        
+                        <div class="text-right" style="margin-top: 2rem;">
+                            <button type="button" class="btn btn-secondary" id="proceed-to-pay-btn"><i class="fas fa-credit-card"></i> Proceed to Checkout</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkout details (Hidden by default, displayed via JS) -->
+                <div id="checkout-container" style="display: none; animation: fadeIn 0.5s ease;">
+                    <div style="background-color: var(--white); padding: 2.5rem; border-radius: var(--border-radius-md); box-shadow: var(--shadow-md); margin-top: 2rem;">
+                        <h3 style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem; color: var(--primary);"><i class="fas fa-lock"></i> Secure Gateway Checkout</h3>
+                        
+                        <!-- Tabs for UPI, Card, NetBanking -->
+                        <div class="payment-methods">
+                            <div class="payment-method active" data-target="panel-upi">
+                                <i class="fab fa-google-pay"></i>
+                                <h4>UPI (GPay/PhonePe)</h4>
+                            </div>
+                            <div class="payment-method" data-target="panel-card">
+                                <i class="fas fa-credit-card"></i>
+                                <h4>Debit / Credit Card</h4>
+                            </div>
+                            <div class="payment-method" data-target="panel-net">
+                                <i class="fas fa-university"></i>
+                                <h4>Netbanking</h4>
+                            </div>
+                        </div>
+                        
+                        <form id="payment-gateway-form">
+                            <!-- UPI panel -->
+                            <div class="method-panel" id="panel-upi" style="display: block;">
+                                <div class="form-group">
+                                    <label class="form-label" for="upi-id">UPI Virtual Payment Address (VPA)</label>
+                                    <input type="text" id="upi-id" class="form-control" placeholder="e.g. aditi@okhdfcbank">
+                                </div>
+                            </div>
+                            
+                            <!-- Card panel -->
+                            <div class="method-panel" id="panel-card" style="display: none;">
+                                <div class="form-group">
+                                    <label class="form-label" for="card-num">Card Number</label>
+                                    <input type="text" id="card-num" class="form-control" placeholder="16-digit card number">
+                                </div>
+                                <div class="grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="card-expiry">Expiry Date</label>
+                                        <input type="text" id="card-expiry" class="form-control" placeholder="MM/YY">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="card-cvv">CVV Code</label>
+                                        <input type="password" id="card-cvv" class="form-control" placeholder="3 digits">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Netbanking panel -->
+                            <div class="method-panel" id="panel-net" style="display: none;">
+                                <div class="form-group">
+                                    <label class="form-label" for="net-bank">Select Bank</label>
+                                    <select id="net-bank" class="form-control">
+                                        <option value="" disabled selected>Select Bank Name</option>
+                                        <option value="SBI">State Bank of India</option>
+                                        <option value="HDFC">HDFC Bank</option>
+                                        <option value="ICICI">ICICI Bank</option>
+                                        <option value="Axis">Axis Bank</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" id="pay-submit-btn" style="width: 100%; margin-top: 2rem;"><i class="fas fa-lock"></i> Authorize & Pay Fee</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Printable Receipt Panel (Hidden by default, displayed via JS) -->
+                <div id="receipt-container" style="display: none; animation: fadeIn 0.5s ease;">
+                    <div class="marksheet" style="border: 2px solid var(--success); border-radius: var(--border-radius-md);">
+                        <div class="text-center" style="margin-bottom: 2rem;">
+                            <i class="fas fa-check-circle" style="font-size: 3.5rem; color: var(--success); margin-bottom: 1rem;"></i>
+                            <h2 style="color: var(--success); font-size: 1.75rem;">Payment Receipt</h2>
+                            <p class="text-muted" style="font-size: 0.85rem;">Shree Ram IT & Management College Fee Acknowledgment</p>
+                        </div>
+                        
+                        <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-bottom: 2rem;">
+                            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.5rem; font-weight: 600;">Transaction ID:</td><td id="rcpt-txn" style="padding: 0.5rem;"></td></tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.5rem; font-weight: 600;">Transaction Date:</td><td id="rcpt-date" style="padding: 0.5rem;"></td></tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.5rem; font-weight: 600;">Student Roll ID:</td><td id="rcpt-roll" style="padding: 0.5rem;"></td></tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.5rem; font-weight: 600;">Student Name:</td><td id="rcpt-name" style="padding: 0.5rem;"></td></tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.5rem; font-weight: 600;">Academic Program:</td><td id="rcpt-program" style="padding: 0.5rem;"></td></tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.5rem; font-weight: 600;">Semester Details:</td><td id="rcpt-semester" style="padding: 0.5rem;"></td></tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.5rem; font-weight: 600;">Total Amount Paid:</td><td id="rcpt-total" style="padding: 0.5rem; font-weight: 700; color: var(--primary);"></td></tr>
+                            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 0.5rem; font-weight: 600;">Payment Status:</td><td id="rcpt-status" style="padding: 0.5rem; font-weight: 700; color: var(--success);"></td></tr>
+                        </table>
+                        
+                        <div class="flex-between">
+                            <button type="button" class="btn btn-outline print-btn" onclick="location.reload();"><i class="fas fa-undo"></i> Pay Another Bill</button>
+                            <button type="button" class="btn btn-primary print-btn" id="print-receipt-btn"><i class="fas fa-print"></i> Print Receipt</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    <!-- Payment JavaScript -->
+    <script src="js/payment.js"></script>
+</body>
+</html>

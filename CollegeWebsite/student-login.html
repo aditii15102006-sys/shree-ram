@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal Login | Shree Ram IT & Management College</title>
+    <meta name="description" content="Access your Shree Ram College student profile, fees payments, exam schedules, and LMS dashboard. Secure student and faculty login.">
+    <!-- FontAwesome CSS CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-split {
+            display: flex;
+            min-height: calc(100vh - var(--header-height));
+        }
+        .login-media {
+            flex: 1;
+            background: linear-gradient(135deg, rgba(13, 42, 74, 0.95), rgba(26, 76, 125, 0.85)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=800&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .login-form-panel {
+            width: 480px;
+            background-color: var(--white);
+            padding: 4rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-lg);
+        }
+        @media(max-width: 900px) {
+            .login-split { flex-direction: column; }
+            .login-media { display: none; }
+            .login-form-panel { width: 100%; padding: 3rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Split Login Section -->
+    <section class="login-split">
+        <!-- Left Side: Interactive Branding -->
+        <div class="login-media">
+            <span class="badge badge-gold" style="width: fit-content; margin-bottom: 1.5rem;"><i class="fas fa-shield-alt"></i> Secure Academic Gateway</span>
+            <h1 style="color: var(--white); font-size: 3rem; margin-bottom: 1.5rem; font-weight: 800;">Shree Ram Integrated Portal</h1>
+            <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 3rem; max-width: 500px;">
+                Access digital lectures, track examination progress, pay semester fees securely, and read study guides in a unified system.
+            </p>
+            <div style="display: flex; gap: 2rem;">
+                <div>
+                    <h3 style="color: var(--accent); font-size: 2rem; font-weight: 800;">24/7</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.8;">Cloud Server Uptime</p>
+                </div>
+                <div style="border-left: 1px solid rgba(255,255,255,0.2); padding-left: 2rem;">
+                    <h3 style="color: var(--accent); font-size: 2rem; font-weight: 800;">256-bit</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.8;">Secure SSL Encryption</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Side: Login Form -->
+        <div class="login-form-panel">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-user-lock" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h2 style="font-size: 1.75rem;">Portal Login</h2>
+                <p class="text-muted" style="font-size: 0.88rem; margin-top: 0.25rem;">Enter credential details to access your account</p>
+            </div>
+            
+            <!-- Tab switches between Student and Faculty -->
+            <div style="display: flex; border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); margin-bottom: 2rem; overflow: hidden;">
+                <button type="button" class="tab-btn active" id="btn-student-tab" style="flex: 1; border-radius: 0; padding: 0.5rem 1rem; font-size: 0.88rem;">Student</button>
+                <button type="button" class="tab-btn" id="btn-faculty-tab" style="flex: 1; border-radius: 0; padding: 0.5rem 1rem; font-size: 0.88rem;">Faculty</button>
+            </div>
+
+            <form id="portal-login-form">
+                <div class="form-group">
+                    <label class="form-label" for="login-username" id="label-username">Student Enrollment ID</label>
+                    <div style="position: relative;">
+                        <input type="text" id="login-username" class="form-control" placeholder="e.g. SR2026101" required style="padding-left: 2.5rem;">
+                        <i class="fas fa-user" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem;"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="login-password" class="form-control" placeholder="••••••••" required style="padding-left: 2.5rem;">
+                        <i class="fas fa-lock" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem;"></i>
+                    </div>
+                </div>
+                
+                <div class="flex-between" style="margin-bottom: 2rem; font-size: 0.85rem;">
+                    <label style="display: flex; align-items: center; gap: 0.4rem; cursor: pointer;">
+                        <input type="checkbox" style="accent-color: var(--primary);">
+                        <span class="text-muted">Remember enrollment</span>
+                    </label>
+                    <a href="#" class="text-gold" onclick="alert('Please contact college helpline support at info@shreeramcollege.edu.in to reset your portal password.')" style="font-weight: 600;">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="login-submit-btn" style="width: 100%;"><i class="fas fa-sign-in-alt"></i> Login securely</button>
+            </form>
+            
+            <div style="margin-top: 2rem; text-align: center; font-size: 0.85rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+                <p class="text-muted">Not enrolled yet? <a href="admissions.html" class="text-gold" style="font-weight: 600;">Apply Online Now &rarr;</a></p>
+                <p style="margin-top: 0.75rem; font-size: 0.78rem; color: var(--text-muted); font-style: italic; background-color: var(--light-bg); padding: 0.5rem; border-radius: 4px;">
+                    Demo Student Roll: <strong>SR2026101</strong> (pass: any)
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <!-- Login Page Logic -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const studentTab = document.getElementById("btn-student-tab");
+            const facultyTab = document.getElementById("btn-faculty-tab");
+            const labelUsername = document.getElementById("label-username");
+            const inputUsername = document.getElementById("login-username");
+            
+            studentTab.addEventListener("click", () => {
+                studentTab.classList.add("active");
+                facultyTab.classList.remove("active");
+                labelUsername.innerText = "Student Enrollment ID";
+                inputUsername.placeholder = "e.g. SR2026101";
+            });
+            
+            facultyTab.addEventListener("click", () => {
+                facultyTab.classList.add("active");
+                studentTab.classList.remove("active");
+                labelUsername.innerText = "Faculty Employee Code";
+                inputUsername.placeholder = "e.g. EMP202685";
+            });
+            
+            const loginForm = document.getElementById("portal-login-form");
+            const submitBtn = document.getElementById("login-submit-btn");
+            
+            loginForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                
+                const userVal = inputUsername.value.trim();
+                
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Authenticating...`;
+                
+                setTimeout(() => {
+                    if (studentTab.classList.contains("active")) {
+                        // Redirect to LMS
+                        if (window.showToast) {
+                            window.showToast("Login Successful! Welcome to LMS Portal.", "success");
+                        }
+                        // Mock redirect
+                        window.location.href = "lms.html";
+                    } else {
+                        // Faculty portal alert
+                        alert("Faculty Portal interface is loaded in offline mode. Access redirected to simulated LMS Dashboard.");
+                        window.location.href = "lms.html";
+                    }
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>

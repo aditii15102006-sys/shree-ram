@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Study Material & Syllabus | Shree Ram IT & Management College</title>
+    <meta name="description" content="Download Shree Ram College printed syllabus PDFs, digital textbook e-books, and previous semester examination question papers.">
+    <!-- FontAwesome CSS CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Page Title Banner -->
+    <section style="background-image: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 4rem 0; color: var(--white); text-align: center;">
+        <div class="container">
+            <h1 style="color: var(--white); font-size: 2.5rem; margin-bottom: 0.5rem;">E-Study Material Library</h1>
+            <p style="color: var(--accent); font-weight: 600; font-size: 1.1rem; font-family: var(--font-heading);">Download Course Guides, Syllabus, & Question Papers</p>
+        </div>
+    </section>
+
+    <!-- Study Material Search & Filter Section -->
+    <section class="section-padding" style="background-color: var(--light-bg);">
+        <div class="container">
+            
+            <!-- Filters -->
+            <div style="background-color: var(--white); padding: 1.5rem 2rem; border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm); display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 2.5rem;">
+                <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+                    <strong>Program Filter:</strong>
+                    <button class="tab-btn active filter-btn" data-filter="all" style="padding: 0.4rem 1rem; font-size: 0.85rem;">All</button>
+                    <button class="tab-btn filter-btn" data-filter="bca" style="padding: 0.4rem 1rem; font-size: 0.85rem;">BCA</button>
+                    <button class="tab-btn filter-btn" data-filter="bba" style="padding: 0.4rem 1rem; font-size: 0.85rem;">BBA</button>
+                    <button class="tab-btn filter-btn" data-filter="mba" style="padding: 0.4rem 1rem; font-size: 0.85rem;">MBA</button>
+                    <button class="tab-btn filter-btn" data-filter="mca" style="padding: 0.4rem 1rem; font-size: 0.85rem;">MCA</button>
+                </div>
+                
+                <div style="position:relative; width: 300px;">
+                    <input type="text" id="lib-search" class="form-control" placeholder="Search files (e.g. SQL, DBMS)..." style="padding-left: 2.5rem; border: 1px solid var(--border-color);">
+                    <i class="fas fa-search" style="position: absolute; left: 1rem; top:50%; transform:translateY(-50%); color: var(--text-muted);"></i>
+                </div>
+            </div>
+
+            <!-- Grid Directory -->
+            <div class="grid-3" id="lib-grid">
+                <!-- File 1: DBMS -->
+                <div class="info-card lib-item bca mca" data-name="Database Management Systems Syllabus BCA MCA">
+                    <span class="badge badge-gold" style="position: absolute; top: 1rem; right: 1rem;">Syllabus</span>
+                    <i class="fas fa-file-pdf" style="font-size: 3rem; color: var(--danger); margin-bottom: 1.5rem;"></i>
+                    <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">DBMS Core Course Curriculum</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Covers entity relationships model, normalization schema, structured SQL commands, and transaction schedules.</p>
+                    <button type="button" class="btn btn-outline btn-sm download-trigger" style="width: 100%;"><i class="fas fa-download"></i> Download PDF (1.2 MB)</button>
+                </div>
+
+                <!-- File 2: Marketing -->
+                <div class="info-card lib-item bba mba" data-name="Strategic Marketing Management Book BBA MBA">
+                    <span class="badge badge-blue" style="position: absolute; top: 1rem; right: 1rem; background-color: rgba(16, 185, 129, 0.1); color: var(--success);">E-Book</span>
+                    <i class="fas fa-file-pdf" style="font-size: 3rem; color: var(--danger); margin-bottom: 1.5rem;"></i>
+                    <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Marketing Strategy E-Book</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Reference text on product life cycle matrices, digital advertising campaigns, and consumer behavior guidelines.</p>
+                    <button type="button" class="btn btn-outline btn-sm download-trigger" style="width: 100%;"><i class="fas fa-download"></i> Download PDF (5.8 MB)</button>
+                </div>
+
+                <!-- File 3: Network Security -->
+                <div class="info-card lib-item bca mca" data-name="Computer Network & Cryptography Security Papers">
+                    <span class="badge" style="position: absolute; top: 1rem; right: 1rem; background-color: var(--accent-light); color: var(--accent-dark);">Question Papers</span>
+                    <i class="fas fa-file-archive" style="font-size: 3rem; color: var(--warning); margin-bottom: 1.5rem;"></i>
+                    <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Networking & Security Sample Set</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Collection of previous 5 semester question sets with sample keys and evaluation schemas.</p>
+                    <button type="button" class="btn btn-outline btn-sm download-trigger" style="width: 100%;"><i class="fas fa-download"></i> Download ZIP (8.2 MB)</button>
+                </div>
+
+                <!-- File 4: Financial Accounting -->
+                <div class="info-card lib-item bba mba" data-name="Financial Accounting and Reporting Syllabus BBA MBA">
+                    <span class="badge badge-gold" style="position: absolute; top: 1rem; right: 1rem;">Syllabus</span>
+                    <i class="fas fa-file-pdf" style="font-size: 3rem; color: var(--danger); margin-bottom: 1.5rem;"></i>
+                    <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Financial Accounting Syllabus</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Details double entry book-keeping, balance sheet preparation, cash flows analysis, and ledger bookkeeping.</p>
+                    <button type="button" class="btn btn-outline btn-sm download-trigger" style="width: 100%;"><i class="fas fa-download"></i> Download PDF (0.85 MB)</button>
+                </div>
+
+                <!-- File 5: C++ Programming -->
+                <div class="info-card lib-item bca mca" data-name="OOP C++ Programming Reference Book BCA MCA">
+                    <span class="badge badge-blue" style="position: absolute; top: 1rem; right: 1rem; background-color: rgba(16, 185, 129, 0.1); color: var(--success);">E-Book</span>
+                    <i class="fas fa-file-pdf" style="font-size: 3rem; color: var(--danger); margin-bottom: 1.5rem;"></i>
+                    <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">C++ Programming Reference Text</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Detailed guide to variables declaration, functions overload, templates, inheritance structures, and memory handlers.</p>
+                    <button type="button" class="btn btn-outline btn-sm download-trigger" style="width: 100%;"><i class="fas fa-download"></i> Download PDF (12.4 MB)</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <!-- Directory Filtering Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const filterBtns = document.querySelectorAll(".filter-btn");
+            const libItems = document.querySelectorAll(".lib-item");
+            const searchInput = document.getElementById("lib-search");
+            
+            // Program filter click listener
+            filterBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    filterBtns.forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    
+                    const filter = btn.getAttribute("data-filter");
+                    
+                    libItems.forEach(item => {
+                        if (filter === "all" || item.classList.contains(filter)) {
+                            item.style.display = "block";
+                        } else {
+                            item.style.display = "none";
+                        }
+                    });
+                });
+            });
+            
+            // Search Input listener
+            if (searchInput) {
+                searchInput.addEventListener("input", (e) => {
+                    const query = e.target.value.toLowerCase().trim();
+                    
+                    libItems.forEach(item => {
+                        const name = item.getAttribute("data-name").toLowerCase();
+                        if (name.includes(query)) {
+                            item.style.display = "block";
+                        } else {
+                            item.style.display = "none";
+                        }
+                    });
+                });
+            }
+            
+            // Download mock button loading animations
+            const downloadTriggers = document.querySelectorAll(".download-trigger");
+            downloadTriggers.forEach(trigger => {
+                trigger.addEventListener("click", () => {
+                    const text = trigger.innerHTML;
+                    trigger.disabled = true;
+                    trigger.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Downloading File...`;
+                    
+                    setTimeout(() => {
+                        trigger.innerHTML = `<i class="fas fa-check-circle"></i> Download Completed`;
+                        trigger.style.borderColor = "var(--success)";
+                        trigger.style.color = "var(--success)";
+                        
+                        if (window.showToast) {
+                            window.showToast("Your file download started successfully!", "success");
+                        }
+                        
+                        setTimeout(() => {
+                            trigger.disabled = false;
+                            trigger.innerHTML = text;
+                            trigger.style.borderColor = "";
+                            trigger.style.color = "";
+                        }, 2000);
+                    }, 1500);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo & Event Gallery | Shree Ram IT & Management College</title>
+    <meta name="description" content="Explore photos and video moments of Shree Ram College campus life, sports events, placement drives, seminars, and annual day celebrations.">
+    <!-- FontAwesome CSS CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Page Title Banner -->
+    <section style="background-image: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 4rem 0; color: var(--white); text-align: center;">
+        <div class="container">
+            <h1 style="color: var(--white); font-size: 2.5rem; margin-bottom: 0.5rem;">College Campus Gallery</h1>
+            <p style="color: var(--accent); font-weight: 600; font-size: 1.1rem; font-family: var(--font-heading);">Catch Glimpses of Student Activities & Corporate Events</p>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Grid with Filters -->
+    <section class="section-padding" style="background-color: var(--white);">
+        <div class="container">
+            
+            <!-- Filters -->
+            <div class="tabs-header" style="margin-bottom: 3rem;">
+                <button class="tab-btn active filter-btn" data-filter="all">All Photos</button>
+                <button class="tab-btn filter-btn" data-filter="campus">Campus Infrastructure</button>
+                <button class="tab-btn filter-btn" data-filter="events">Academic Seminars</button>
+                <button class="tab-btn filter-btn" data-filter="placements">Placement Drives</button>
+                <button class="tab-btn filter-btn" data-filter="sports">Sports Day</button>
+            </div>
+            
+            <!-- Masonry Grid -->
+            <div class="gallery-grid">
+                <!-- Item 1: Campus -->
+                <div class="gallery-item all campus" data-src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=800&auto=format&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=600&auto=format&fit=crop" alt="Campus Life">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <h4>Campus Building</h4>
+                    </div>
+                </div>
+
+                <!-- Item 2: Seminar -->
+                <div class="gallery-item all events" data-src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800&auto=format&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=600&auto=format&fit=crop" alt="Seminar">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <h4>IT Seminar 2026</h4>
+                    </div>
+                </div>
+
+                <!-- Item 3: Placements -->
+                <div class="gallery-item all placements" data-src="https://images.unsplash.com/photo-1521791136368-1a8b2757a34b?q=80&w=800&auto=format&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1521791136368-1a8b2757a34b?q=80&w=600&auto=format&fit=crop" alt="Placements">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <h4>Hiring Interviews</h4>
+                    </div>
+                </div>
+
+                <!-- Item 4: Sports -->
+                <div class="gallery-item all sports" data-src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=600&auto=format&fit=crop" alt="Sports">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <h4>Annual Sports Athletics</h4>
+                    </div>
+                </div>
+
+                <!-- Item 5: Campus Library -->
+                <div class="gallery-item all campus" data-src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=800&auto=format&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=600&auto=format&fit=crop" alt="Library">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <h4>Central Reading Library</h4>
+                    </div>
+                </div>
+
+                <!-- Item 6: Events Celebrations -->
+                <div class="gallery-item all events" data-src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=800&auto=format&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=600&auto=format&fit=crop" alt="Celebrations">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                        <h4>Convocation Ceremony</h4>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Custom Lightbox Modal -->
+    <div class="lightbox" id="gallery-lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <div class="lightbox-content">
+            <img src="" id="lightbox-img" alt="Enlarged Image">
+        </div>
+    </div>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <!-- Gallery Scripts -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const filterBtns = document.querySelectorAll(".filter-btn");
+            const galleryItems = document.querySelectorAll(".gallery-item");
+            
+            // Lightbox selectors
+            const lightbox = document.getElementById("gallery-lightbox");
+            const lightboxImg = document.getElementById("lightbox-img");
+            const lightboxClose = document.getElementById("lightbox-close");
+            
+            // Filter click listener
+            filterBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    filterBtns.forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    
+                    const filter = btn.getAttribute("data-filter");
+                    
+                    galleryItems.forEach(item => {
+                        if (filter === "all" || item.classList.contains(filter)) {
+                            item.style.display = "block";
+                        } else {
+                            item.style.display = "none";
+                        }
+                    });
+                });
+            });
+            
+            // Lightbox triggers
+            galleryItems.forEach(item => {
+                item.addEventListener("click", () => {
+                    const src = item.getAttribute("data-src");
+                    lightboxImg.src = src;
+                    lightbox.classList.add("active");
+                });
+            });
+            
+            lightboxClose.addEventListener("click", () => {
+                lightbox.classList.remove("active");
+            });
+            
+            // Click outside content to close lightbox
+            lightbox.addEventListener("click", (e) => {
+                if (e.target === lightbox) {
+                    lightbox.classList.remove("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

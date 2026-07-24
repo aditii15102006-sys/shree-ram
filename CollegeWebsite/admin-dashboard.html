@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Control Center | Shree Ram IT & Management College</title>
+    <meta name="description" content="Simulated admin control center for managing student registrations, fee verification ledger, and live news board postings.">
+    <!-- FontAwesome CSS CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Admin Console Layout -->
+    <section class="lms-layout">
+        <!-- Sidebar Menu -->
+        <aside class="lms-sidebar" style="background-color: var(--primary);">
+            <div class="lms-profile text-center" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <div class="flex-center" style="width: 65px; height: 65px; border-radius: 50%; background-color: var(--accent); color: var(--primary); margin: 0 auto 1rem; font-size: 1.75rem;">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h4 style="color: var(--white); font-size: 1.1rem; margin-bottom: 0.25rem;">Admin R. K. Sen</h4>
+                <p style="color: var(--accent); font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Role: Registrar Officer</p>
+            </div>
+            
+            <ul class="lms-menu">
+                <li>
+                    <a href="#admin-home" class="lms-menu-link active">
+                        <i class="fas fa-chart-line" style="width: 20px;"></i>
+                        <span>Overview Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#admin-admissions" class="lms-menu-link">
+                        <i class="fas fa-user-plus" style="width: 20px;"></i>
+                        <span>Admissions (<strong id="sidebar-pending-badge" style="color: var(--accent);">2</strong>)</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#admin-fees" class="lms-menu-link">
+                        <i class="fas fa-file-invoice-dollar" style="width: 20px;"></i>
+                        <span>Fee Ledger Audit</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#admin-bulletin" class="lms-menu-link">
+                        <i class="fas fa-bullhorn" style="width: 20px;"></i>
+                        <span>Bulletin Publisher</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Dashboard Panel -->
+        <main class="lms-content">
+            
+            <!-- PANEL 1: OVERVIEW ANALYTICS -->
+            <div class="lms-panel active" id="admin-home">
+                <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem; color: var(--primary);">Registrar Dashboard Analytics</h2>
+                <p class="text-muted" style="margin-bottom: 2rem;">Real-time indicators of admissions, fees, and LMS platform usage statistics.</p>
+                
+                <!-- Stat grids -->
+                <div class="grid-4" style="margin-bottom: 3rem;">
+                    <div class="admin-stat-card">
+                        <div>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); font-weight:700; text-transform:uppercase;">Total Enrolled</p>
+                            <h3 style="font-size: 1.85rem; margin-top: 0.25rem;" id="stat-total-students">15,420</h3>
+                        </div>
+                        <i class="fas fa-users" style="font-size: 2.25rem; color: var(--primary); opacity: 0.15;"></i>
+                    </div>
+
+                    <div class="admin-stat-card gold">
+                        <div>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); font-weight:700; text-transform:uppercase;">Active LMS users</p>
+                            <h3 style="font-size: 1.85rem; margin-top: 0.25rem;">2,840</h3>
+                        </div>
+                        <i class="fas fa-laptop-house" style="font-size: 2.25rem; color: var(--accent-dark); opacity: 0.15;"></i>
+                    </div>
+
+                    <div class="admin-stat-card success">
+                        <div>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); font-weight:700; text-transform:uppercase;">Total Fees</p>
+                            <h3 style="font-size: 1.85rem; margin-top: 0.25rem;">₹4.82 Cr</h3>
+                        </div>
+                        <i class="fas fa-coins" style="font-size: 2.25rem; color: var(--success); opacity: 0.15;"></i>
+                    </div>
+
+                    <div class="admin-stat-card danger">
+                        <div>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); font-weight:700; text-transform:uppercase;">Pending Reviews</p>
+                            <h3 style="font-size: 1.85rem; margin-top: 0.25rem;" id="stat-pending-reviews">12</h3>
+                        </div>
+                        <i class="fas fa-clock" style="font-size: 2.25rem; color: var(--danger); opacity: 0.15;"></i>
+                    </div>
+                </div>
+
+                <!-- Live activities -->
+                <div class="grid-2">
+                    <div style="background-color: var(--white); padding: 2rem; border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm);">
+                        <h3 style="font-size: 1.25rem; border-bottom:1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1rem;"><i class="fas fa-sync-alt"></i> Recent System Activity</h3>
+                        <ul style="list-style: none; font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.75rem;">
+                            <li><i class="fas fa-check-circle text-success"></i> Student <strong>Aditi Sen</strong> paid fee billing #TXN59102</li>
+                            <li><i class="fas fa-user-plus text-primary"></i> New admission application received from <strong>Rahul Verma</strong> (MBA)</li>
+                            <li><i class="fas fa-edit text-warning"></i> Examination schedule updated for June 2026 Session</li>
+                            <li><i class="fas fa-bullhorn text-gold"></i> Announcement published: "Semester Hall Tickets Released"</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background-color: var(--white); padding: 2rem; border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                        <i class="fas fa-shield-virus" style="font-size: 3rem; color: var(--accent-dark); margin-bottom: 1rem;"></i>
+                        <h4>Secured Administrator Session</h4>
+                        <p class="text-muted" style="font-size: 0.82rem; margin-top: 0.25rem; max-width: 250px;">
+                            Authenticated IP address: <strong>192.168.1.104</strong>. All administrative changes are logged for audits.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 2: ADMISSIONS MANAGEMENT -->
+            <div class="lms-panel" id="admin-admissions">
+                <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem; color: var(--primary);">Registrations & Admissions Desk</h2>
+                <p class="text-muted">Review, approve, or reject pending student registrations submitted via the Admissions Wizard.</p>
+                
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Student Applicant</th>
+                            <th>Degree Applied</th>
+                            <th>Mode</th>
+                            <th>Submit Date</th>
+                            <th>Verification Status</th>
+                            <th class="text-center">Approval Control</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admissions-table-body">
+                        <!-- Row 1 -->
+                        <tr id="row-app-1">
+                            <td>
+                                <strong>Rahul Verma</strong><br>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">rahul.v@gmail.com</span>
+                            </td>
+                            <td>MBA (Finance)</td>
+                            <td><span class="badge badge-gold">Online</span></td>
+                            <td>20-Jul-2026</td>
+                            <td><span class="badge" style="background-color: rgba(245, 158, 11, 0.1); color: var(--warning);" id="status-app-1">PENDING</span></td>
+                            <td class="text-center" id="control-app-1">
+                                <span class="action-badge action-badge-approve" onclick="approveStudent(1)"><i class="fas fa-check"></i> Approve</span>
+                                <span class="action-badge action-badge-reject" onclick="rejectStudent(1)"><i class="fas fa-times"></i> Reject</span>
+                            </td>
+                        </tr>
+                        
+                        <!-- Row 2 -->
+                        <tr id="row-app-2">
+                            <td>
+                                <strong>Priya Patel</strong><br>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">priya.patel@yahoo.com</span>
+                            </td>
+                            <td>BCA (Computers)</td>
+                            <td><span class="badge badge-gold">Online</span></td>
+                            <td>18-Jul-2026</td>
+                            <td><span class="badge" style="background-color: rgba(245, 158, 11, 0.1); color: var(--warning);" id="status-app-2">PENDING</span></td>
+                            <td class="text-center" id="control-app-2">
+                                <span class="action-badge action-badge-approve" onclick="approveStudent(2)"><i class="fas fa-check"></i> Approve</span>
+                                <span class="action-badge action-badge-reject" onclick="rejectStudent(2)"><i class="fas fa-times"></i> Reject</span>
+                            </td>
+                        </tr>
+
+                        <!-- Row 3 -->
+                        <tr>
+                            <td>
+                                <strong>Amit Sharma</strong><br>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">amit.s@gmail.com</span>
+                            </td>
+                            <td>MCA (Systems)</td>
+                            <td><span class="badge badge-blue">Distance</span></td>
+                            <td>15-Jul-2026</td>
+                            <td><span class="badge" style="background-color: rgba(16, 185, 129, 0.1); color: var(--success);">APPROVED</span></td>
+                            <td class="text-center"><span style="font-size:0.8rem; color: var(--text-muted); font-style:italic;">No Actions Available</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- PANEL 3: FEE AUDIT LEDGER -->
+            <div class="lms-panel" id="admin-fees">
+                <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem; color: var(--primary);">Semester Fee Audit Ledger</h2>
+                <p class="text-muted">Review transactions received securely through the student fee payment portal gateway.</p>
+                
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Student ID</th>
+                            <th>Program Details</th>
+                            <th>Amount Cleared</th>
+                            <th>Clearance Date</th>
+                            <th>Clearance Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>TXN5910283401</strong></td>
+                            <td>SR2026101 (Aditi Sen)</td>
+                            <td>BCA - Sem 2</td>
+                            <td style="font-weight:700; color: var(--primary);">₹39,000</td>
+                            <td>21-Jul-2026</td>
+                            <td><span class="badge" style="background-color: rgba(16, 185, 129, 0.1); color: var(--success);"><i class="fas fa-check-circle"></i> VERIFIED</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>TXN1028392102</strong></td>
+                            <td>SR2026102 (Vihaan Malhotra)</td>
+                            <td>MBA - Sem 1</td>
+                            <td style="font-weight:700; color: var(--primary);">₹59,000</td>
+                            <td>20-Jul-2026</td>
+                            <td><span class="badge" style="background-color: rgba(16, 185, 129, 0.1); color: var(--success);"><i class="fas fa-check-circle"></i> VERIFIED</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>TXN8592182049</strong></td>
+                            <td>SR2026103 (Riya Sharma)</td>
+                            <td>MCA - Sem 3</td>
+                            <td style="font-weight:700; color: var(--primary);">₹52,000</td>
+                            <td>19-Jul-2026</td>
+                            <td><span class="badge" style="background-color: rgba(16, 185, 129, 0.1); color: var(--success);"><i class="fas fa-check-circle"></i> VERIFIED</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- PANEL 4: BULLETIN PUBLISHER -->
+            <div class="lms-panel" id="admin-bulletin">
+                <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem; color: var(--primary);">Bulletin & Announcements Publisher</h2>
+                <p class="text-muted" style="margin-bottom: 2rem;">Post general notices, placement schedules, and examination date alerts directly onto the homepage logs.</p>
+                
+                <div class="grid-2">
+                    <div style="background-color: var(--white); padding: 2.5rem; border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm);">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem; color: var(--primary);">Create Announcement</h3>
+                        
+                        <form id="announcement-post-form">
+                            <div class="form-group">
+                                <label class="form-label" for="ann-title">Notice Title</label>
+                                <input type="text" id="ann-title" class="form-control" placeholder="e.g. Placement Drive Wipro 2026" required style="border: 1px solid var(--border-color);">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="ann-category">Category</label>
+                                <select id="ann-category" class="form-control" style="border: 1px solid var(--border-color);">
+                                    <option value="Notice">General Notice</option>
+                                    <option value="Placement">Corporate Placement</option>
+                                    <option value="Examination">Term Exam Update</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="ann-desc">Details & Content</label>
+                                <textarea id="ann-desc" class="form-control" rows="4" placeholder="Write announcement details here..." required style="border: 1px solid var(--border-color);"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;"><i class="fas fa-paper-plane"></i> Publish Notice</button>
+                        </form>
+                    </div>
+                    
+                    <div style="background-color: var(--white); padding: 2.5rem; border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm);">
+                        <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem; color: var(--primary);">Recent Notices Published</h3>
+                        <div id="notice-publish-logs" style="display:flex; flex-direction:column; gap:1.25rem; max-height: 350px; overflow-y:auto; padding-right:0.5rem;">
+                            <!-- Standard list of recent updates -->
+                            <div style="border-left: 3px solid var(--primary); padding-left: 1rem;">
+                                <strong style="font-size: 0.95rem; color: var(--primary);">June Exam Schedule Sheets Released</strong>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Datesheets and guidelines booklets uploaded in e-study panels directory.</p>
+                            </div>
+                            <div style="border-left: 3px solid var(--accent); padding-left: 1rem;">
+                                <strong style="font-size: 0.95rem; color: var(--primary);">Online Registrations Extended</strong>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">Admissions cutoffs dates moved to August 15th for correspondence terms.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+    </section>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    <!-- Admin Dashboard Logic JavaScript -->
+    <script src="js/admin.js"></script>
+</body>
+</html>

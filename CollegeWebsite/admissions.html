@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions 2026 | Shree Ram IT & Management College</title>
+    <meta name="description" content="Apply online for BCA, BBA, BA, MA, MBA, MCA programs at Shree Ram IT & Management College. Fast, easy, interactive step-by-step registration wizard.">
+    <!-- FontAwesome CSS CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Page Title Banner -->
+    <section style="background-image: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 4rem 0; color: var(--white); text-align: center;">
+        <div class="container">
+            <h1 style="color: var(--white); font-size: 2.5rem; margin-bottom: 0.5rem;">Online Admissions Portal</h1>
+            <p style="color: var(--accent); font-weight: 600; font-size: 1.1rem; font-family: var(--font-heading);">Register Now for the Academic Session 2026-27</p>
+        </div>
+    </section>
+
+    <!-- Admissions Wizard Section -->
+    <section class="section-padding" style="background-color: var(--light-bg);">
+        <div class="container">
+            <div class="wizard-container">
+                
+                <!-- Progress Header -->
+                <div class="wizard-steps">
+                    <div class="wizard-step active flex-center" id="step-indicator-1">
+                        1
+                        <span class="wizard-label">Personal Info</span>
+                    </div>
+                    <div class="wizard-step flex-center" id="step-indicator-2">
+                        2
+                        <span class="wizard-label">Program Selection</span>
+                    </div>
+                    <div class="wizard-step flex-center" id="step-indicator-3">
+                        3
+                        <span class="wizard-label">Academic Record</span>
+                    </div>
+                    <div class="wizard-step flex-center" id="step-indicator-4">
+                        4
+                        <span class="wizard-label">Confirm & Pay</span>
+                    </div>
+                </div>
+
+                <form id="admission-wizard-form">
+                    
+                    <!-- Panel 1: Personal Details -->
+                    <div class="wizard-panel active" id="panel-1">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Step 1: Personal Details</h3>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="stud-firstname">First Name <span style="color:var(--danger)">*</span></label>
+                                <input type="text" id="stud-firstname" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="stud-lastname">Last Name <span style="color:var(--danger)">*</span></label>
+                                <input type="text" id="stud-lastname" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="stud-email">Email Address <span style="color:var(--danger)">*</span></label>
+                                <input type="email" id="stud-email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="stud-phone">Mobile Number <span style="color:var(--danger)">*</span></label>
+                                <input type="tel" id="stud-phone" class="form-control" placeholder="10-digit number" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="stud-dob">Date of Birth <span style="color:var(--danger)">*</span></label>
+                                <input type="date" id="stud-dob" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="stud-gender">Gender <span style="color:var(--danger)">*</span></label>
+                                <select id="stud-gender" class="form-control" required>
+                                    <option value="" disabled selected>Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Program Selection -->
+                    <div class="wizard-panel" id="panel-2">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Step 2: Course & Learning Mode</h3>
+                        <div class="form-group">
+                            <label class="form-label" for="stud-program">Choose Academic Degree <span style="color:var(--danger)">*</span></label>
+                            <select id="stud-program" class="form-control" required>
+                                <option value="" disabled selected>Choose Degree</option>
+                                <option value="BCA">BCA (Bachelor of Computer Applications)</option>
+                                <option value="BBA">BBA (Bachelor of Business Administration)</option>
+                                <option value="BA">BA (Bachelor of Arts)</option>
+                                <option value="MCA">MCA (Master of Computer Applications)</option>
+                                <option value="MBA">MBA (Master of Business Administration)</option>
+                                <option value="MA">MA (Master of Arts)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Select Mode of Learning <span style="color:var(--danger)">*</span></label>
+                            <div style="display: flex; gap: 2rem; margin-top: 0.5rem;">
+                                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                    <input type="radio" name="learning_mode" value="Online" checked style="accent-color: var(--primary);">
+                                    <span>Online Learning (100% Online Classes & Exams)</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                    <input type="radio" name="learning_mode" value="Distance" style="accent-color: var(--primary);">
+                                    <span>Distance Learning (Physical Study Material + Exam Centers)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: Academic Record -->
+                    <div class="wizard-panel" id="panel-3">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Step 3: Academic History</h3>
+                        <div class="grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="acad-10">10th Class Percentage (%) <span style="color:var(--danger)">*</span></label>
+                                <input type="number" step="0.01" min="30" max="100" id="acad-10" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="acad-12">12th Class Percentage (%) <span style="color:var(--danger)">*</span></label>
+                                <input type="number" step="0.01" min="30" max="100" id="acad-12" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="acad-grad">Graduation Percentage (%) (For PG Courses)</label>
+                                <input type="number" step="0.01" min="30" max="100" id="acad-grad" class="form-control" placeholder="N/A if applying for UG">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="acad-board">School Board / University <span style="color:var(--danger)">*</span></label>
+                                <input type="text" id="acad-board" class="form-control" placeholder="CBSE, ICSE, State Board" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 4: Review & Confirm -->
+                    <div class="wizard-panel" id="panel-4">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--primary); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">Step 4: Confirm Submission</h3>
+                        <p class="text-muted" style="margin-bottom: 1.5rem;">
+                            Please double-check all information before clicking submit. Once submitted, your registration request will be reviewed by the registrar.
+                        </p>
+                        
+                        <div style="background-color: var(--light-bg); padding: 1.5rem; border-radius: var(--border-radius-sm); margin-bottom: 1.5rem; border-left: 4px solid var(--accent);">
+                            <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fas fa-exclamation-triangle"></i> Important Notice</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-dark);">
+                                Admissions confirmation is subject to verification of physical marksheets. You will be sent an enrollment ID via email within 48 hours of review.
+                            </p>
+                        </div>
+                        
+                        <label style="display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer;">
+                            <input type="checkbox" required style="margin-top: 4px; accent-color: var(--primary);">
+                            <span style="font-size: 0.88rem; color: var(--text-dark);">I hereby declare that all information uploaded is authentic. I authorize Shree Ram College to verify educational credentials.</span>
+                        </label>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="wizard-actions">
+                        <button type="button" class="btn btn-outline" id="prev-btn" style="display: none;"><i class="fas fa-chevron-left"></i> Previous</button>
+                        <button type="button" class="btn btn-primary" id="next-btn">Next <i class="fas fa-chevron-right"></i></button>
+                        <button type="submit" class="btn btn-secondary" id="submit-btn" style="display: none;"><i class="fas fa-check-circle"></i> Submit Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    
+    <!-- Page Wizard Javascript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("admission-wizard-form");
+            const panels = [
+                document.getElementById("panel-1"),
+                document.getElementById("panel-2"),
+                document.getElementById("panel-3"),
+                document.getElementById("panel-4")
+            ];
+            const indicators = [
+                document.getElementById("step-indicator-1"),
+                document.getElementById("step-indicator-2"),
+                document.getElementById("step-indicator-3"),
+                document.getElementById("step-indicator-4")
+            ];
+            
+            const nextBtn = document.getElementById("next-btn");
+            const prevBtn = document.getElementById("prev-btn");
+            const submitBtn = document.getElementById("submit-btn");
+            
+            let currentStep = 0; // 0 to 3
+            
+            function updateWizardUI() {
+                panels.forEach((panel, idx) => {
+                    panel.classList.toggle("active", idx === currentStep);
+                });
+                
+                indicators.forEach((indicator, idx) => {
+                    indicator.classList.toggle("active", idx === currentStep);
+                    indicator.classList.toggle("completed", idx < currentStep);
+                });
+                
+                // Button management
+                prevBtn.style.display = currentStep === 0 ? "none" : "inline-flex";
+                nextBtn.style.display = currentStep === 3 ? "none" : "inline-flex";
+                submitBtn.style.display = currentStep === 3 ? "inline-flex" : "none";
+            }
+            
+            function validatePanelInput() {
+                // Get active panel's form elements and trigger native validations
+                const activePanel = panels[currentStep];
+                const inputs = activePanel.querySelectorAll("input, select, textarea");
+                
+                let isValid = true;
+                inputs.forEach(input => {
+                    if (!input.checkValidity()) {
+                        input.reportValidity();
+                        isValid = false;
+                    }
+                });
+                return isValid;
+            }
+            
+            nextBtn.addEventListener("click", () => {
+                if (validatePanelInput()) {
+                    currentStep++;
+                    updateWizardUI();
+                }
+            });
+            
+            prevBtn.addEventListener("click", () => {
+                currentStep--;
+                updateWizardUI();
+            });
+            
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                
+                // Submission logic
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Registering...`;
+                
+                setTimeout(() => {
+                    const firstName = document.getElementById("stud-firstname").value;
+                    const courseSelected = document.getElementById("stud-program").value;
+                    
+                    // Direct redirect or toast
+                    alert(`Congratulations ${firstName}! Your application for ${courseSelected} program has been received. Please check your email for payment links.`);
+                    
+                    if (window.showToast) {
+                        window.showToast("Admission form registered successfully!", "success");
+                    }
+                    
+                    window.location.href = "index.html";
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>

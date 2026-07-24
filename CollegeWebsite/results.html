@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Results | Shree Ram IT & Management College</title>
+    <meta name="description" content="Check academic term-end examination results online. Enter student roll number to view and print formal double-bordered marksheets.">
+    <!-- FontAwesome CSS CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Page Title Banner -->
+    <section style="background-image: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 4rem 0; color: var(--white); text-align: center;">
+        <div class="container">
+            <h1 style="color: var(--white); font-size: 2.5rem; margin-bottom: 0.5rem;">Academic Results Portal</h1>
+            <p style="color: var(--accent); font-weight: 600; font-size: 1.1rem; font-family: var(--font-heading);">Verify and Print Official Term-End Marksheets</p>
+        </div>
+    </section>
+
+    <!-- Results Verification Page -->
+    <section class="section-padding" style="background-color: var(--light-bg);">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto;">
+                
+                <!-- Search bar -->
+                <div style="background-color: var(--white); padding: 2.5rem; border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm); border-top: 4px solid var(--accent); text-align: center; margin-bottom: 2.5rem;">
+                    <h3 style="margin-bottom: 0.5rem; color: var(--primary);"><i class="fas fa-search"></i> Term Result Search</h3>
+                    <p class="text-muted" style="font-size: 0.88rem; margin-bottom: 1.5rem;">Enter your examination roll number to display your grades sheet.</p>
+                    
+                    <form id="results-search-form" style="display: flex; gap: 1rem; max-width: 600px; margin: 0 auto; flex-wrap: wrap; justify-content: center;">
+                        <input type="text" id="student-roll" class="form-control" placeholder="e.g. SR2026-BCA-001" required style="flex: 1; border: 1px solid var(--border-color); min-width: 200px;">
+                        
+                        <select id="student-sem" class="form-control" required style="width: 180px; border: 1px solid var(--border-color);">
+                            <option value="1">1st Semester</option>
+                            <option value="2">2nd Semester</option>
+                            <option value="3">3rd Semester</option>
+                            <option value="4">4th Semester</option>
+                        </select>
+                        
+                        <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;"><i class="fas fa-search"></i> Retrieve Results</button>
+                    </form>
+                    
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem; font-style: italic;">
+                        Demo Roll Numbers: <strong>SR2026-BCA-001</strong> (Aditi), <strong>SR2026-MBA-050</strong> (Vihaan), or <strong>SR2026-MCA-012</strong> (Riya)
+                    </p>
+                </div>
+
+                <!-- Marksheet Display panel (Hidden by default, displayed via JS) -->
+                <div id="marksheet-wrapper" style="display: none; animation: fadeIn 0.5s ease;">
+                    <div class="marksheet">
+                        
+                        <!-- Print header college info -->
+                        <div class="marksheet-header">
+                            <i class="fas fa-university marksheet-logo"></i>
+                            <h2 class="marksheet-title">Shree Ram IT & Management College</h2>
+                            <p style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; letter-spacing: 1px;">
+                                Recognized by UGC-DEB | AICTE Approved Programs | Established 2012
+                            </p>
+                            <h3 style="font-size: 1.15rem; margin-top: 1rem; color: var(--primary); text-transform: uppercase; border-top: 1px solid var(--primary); display:inline-block; padding-top: 0.5rem;">
+                                Official Semester Grade Report
+                            </h3>
+                        </div>
+                        
+                        <!-- Student Details Grid -->
+                        <div class="student-details-grid">
+                            <div><strong>Student Name:</strong> <span id="m-name"></span></div>
+                            <div><strong>Roll Number:</strong> <span id="m-roll"></span></div>
+                            <div><strong>Course Program:</strong> <span id="m-program"></span></div>
+                            <div><strong>Semester Details:</strong> <span id="m-semester"></span></div>
+                            <div><strong>Academic Session:</strong> <span id="m-session"></span></div>
+                            <div><strong>Result Status:</strong> <strong id="m-result" style="color: var(--success);">PASS</strong></div>
+                        </div>
+                        
+                        <!-- Subject Table -->
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject Code</th>
+                                    <th>Subject Description</th>
+                                    <th class="text-center">Credits</th>
+                                    <th class="text-center">Grade Obtained</th>
+                                    <th class="text-center">Grade Points</th>
+                                </tr>
+                            </thead>
+                            <tbody id="m-table-body">
+                                <!-- Injected dynamically by results.js -->
+                            </tbody>
+                        </table>
+                        
+                        <!-- Summary metrics -->
+                        <div class="flex-between" style="background-color: rgba(13, 42, 74, 0.03); padding: 1rem 1.5rem; border-radius: var(--border-radius-sm); border: 1px solid var(--primary); font-weight: 700; margin-bottom: 2rem;">
+                            <span>Cumulative Semester SGPA:</span>
+                            <span id="m-sgpa" style="font-size: 1.2rem; color: var(--primary);">8.63</span>
+                        </div>
+                        
+                        <!-- Signatures -->
+                        <div class="marksheet-footer">
+                            <div class="sign-box">
+                                <div class="sign-line"></div>
+                                <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-dark);">Prepared By</span>
+                            </div>
+                            <div class="sign-box">
+                                <div class="sign-line"></div>
+                                <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-dark);">Controller of Exams</span>
+                            </div>
+                            <div class="sign-box">
+                                <div class="sign-line" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/f/f8/Signature_of_Ramanujan.svg'); background-size: contain; background-repeat: no-repeat; background-position: center;"></div>
+                                <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-dark);">Academic Director</span>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="text-center" style="margin-top: 2rem;">
+                        <button type="button" class="btn btn-primary print-btn" id="print-marksheet-btn"><i class="fas fa-print"></i> Print Official Marksheet</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+    <!-- Results JavaScript -->
+    <script src="js/results.js"></script>
+</body>
+</html>
